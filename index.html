@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Weather app</title>
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a href="#main" class="visually-hidden skip-link">Skip to main content</a>
+    <header class="header wrapper">
+      <div class="header-content">
+        <a href="/" class="header-home-link">
+          <img
+            class="header-logo"
+            src="/assets/images/logo.svg"
+            alt="Weather now home"
+            width="197"
+            height="40"
+          />
+        </a>
+        <div class="header-controls">
+          <select class="header-dropdown" name="units" id="ddlUnits">
+            <option value="units">Units</option>
+            <optgroup label="Switch to Imperial/Metric">
+              <option value="celsius">Celsius (°C)</option>
+              <option value="fahrenheit">Fahrenheit (°F)</option>
+            </optgroup>
+            <!-- <optgroup label="Wind Speed">
+            <option value="kmh">Km/h</option>
+            <option value="mph">mph</option>
+          </optgroup>
+          <optgroup label="precipitation">
+            <option value="mm">Millimeters (mm)</option>
+            <option value="inch">Inches (in)</option>
+          </optgroup> -->
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main wrapper">
+      <section class="hero">
+        <div class="hero-content">
+          <h1 class="hero_title">How's the sky looking today?</h1>
+          <div class="hero-search">
+            <input
+              class="hero-textbox"
+              type="text"
+              name="search"
+              id="search"
+              placeholder="Search for a place..."
+            />
+            <button class="hero-btn" type="submit">Search</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="dashboard">
+        <section class="current">
+          <h2 class="visually-hidden">Current Location Weather</h2>
+
+          <div class="current-weather">
+            <div class="current-location">
+              <div id="currentCity" class="current-city"></div>
+              <div id="currentDate" class="current-date"></div>
+            </div>
+            <div class="current-info">
+              <img
+                id="currentIcon"
+                class="current-icon"
+                src=""
+                alt=""
+                height="320"
+                width="320"
+              />
+              <div class="current-temp">
+                <span id="currentTemp"></span><span>&deg;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="current-conditions">
+            <div class="block current-condition">
+              <p class="current-condition-title">Feels Like</p>
+              <p class="current-condition-value">
+                <span id="feels-like"> </span>&deg;
+              </p>
+            </div>
+            <div class="block current-condition">
+              <p class="current-condition-title">Humidity</p>
+              <p class="current-condition-value">
+                <span id="humidity"> </span>%
+              </p>
+            </div>
+            <div class="block current-condition">
+              <p class="current-condition-title">Wind</p>
+              <p class="current-condition-value">
+                <span id="wind"> </span>km/h
+              </p>
+            </div>
+            <div class="block current-condition">
+              <p class="current-condition-title">Precipitation</p>
+              <p class="current-condition-value">
+                <span id="precipitation"> </span>mm
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="daily">
+          <h2 class="section-title daily-title">Daily Forecast</h2>
+          <div class="daily-forecast"></div>
+        </section>
+
+        <section class="hourly">
+          <div class="hourly-content">
+            <div class="hourly-header">
+              <h2 class="section-title hourly-title">Hourly Forecast</h2>
+              <select
+                class="hourly-select"
+                name="hourly-select"
+                id="hourlySelect"
+              >
+                <option class="hourly-select-day" value="">Monday</option>
+                <option class="hourly-select-day" value="">Tuesday</option>
+                <option class="hourly-select-day" value="">Wednesday</option>
+                <option class="hourly-select-day" value="">Thursday</option>
+                <option class="hourly-select-day" value="">Friday</option>
+                <option class="hourly-select-day" value="">Saturday</option>
+                <option class="hourly-select-day" value="">Sunday</option>
+              </select>
+            </div>
+            
+            <div class="hourly-hours">
+        
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Jennifer Tarleton</a>.
+    </footer>
+
+    <script src="secret-variables.js"></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

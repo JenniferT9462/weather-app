@@ -3,12 +3,13 @@ console.log("Hello from script.js!");
 function checkElements(...elements) {
   elements.forEach(([name, el]) => {
     if (!el) {
-      console.warn(`⚠️ Missing element: ${name}`);
+      console.warn(`Missing element: ${name}`);
     }
   });
 }
 const ddlUnits = document.querySelector("#ddlUnits");
 let cityName, countryName, weatherData;
+let lat, lon;
 const currentCity = document.getElementById("currentCity");
 const currentDate = document.getElementById("currentDate");
 const currentTemp = document.getElementById("currentTemp");
@@ -36,35 +37,32 @@ checkElements(
 );
 
 //Fetch lat and lon
-
 async function getGeoData() {
   let search = "New Orleans, LA";
 
-  // 💡 ACTION: Replace this with your actual LocationIQ API key
   const apiKey = LOCATIONIQ_API_KEY;
 
-  // LocationIQ API Endpoint (uses an API key for identification)
+  // LocationIQ API Endpoint
   const url = `https://us1.locationiq.com/v1/search.php?key=${apiKey}&q=${search}&format=json&addressdetails=1`;
 
   try {
-    // Fetch request is simple since the key is in the URL
     const response = await fetch(url);
 
     if (!response.ok) {
-      // LocationIQ returns status codes like 401 (invalid key) or 404 (not found)
       throw new Error(`Response status: ${response.status}`);
     }
 
     const result = await response.json();
     console.log(result);
-    let lat = result[0].lat;
-    let lon = result[0].lon;
+    lat = result[0].lat;
+    lon = result[0].lon;
     loadLocationData(result);
     getWeatherData(lat, lon);
   } catch (error) {
     console.error("Geocoding Error:", error.message);
   }
 }
+
 function loadLocationData(locationData) {
   let location = locationData[0].address;
   cityName = location.city;
@@ -131,18 +129,21 @@ function loadCurrentWeatherData(weatherData) {
 
 function loadDailyWeatherData(weatherData) {
   let daily = weatherData.daily;
-  let htmlContent = '';
+  let htmlContent = "";
   let timezone = weatherData.timezone;
-  if(!timezone) {
+  if (!timezone) {
     console.error("Timezone data missing from weatherData!");
     timezone = "America/New_York";
   }
- 
+
   for (let i = 0; i < 7; i++) {
     let date = new Date(daily.time[i]);
-    let dayOfWeek = new Intl.DateTimeFormat("en-us", {weekday: "short", timeZone: timezone}).format(date);
+    let dayOfWeek = new Intl.DateTimeFormat("en-us", {
+      weekday: "short",
+      timeZone: timezone,
+    }).format(date);
     let weathercodeName = getWeatherCodeName(daily.weather_code[i]);
-    let highTemp = Math.round(daily.temperature_2m_max[i])
+    let highTemp = Math.round(daily.temperature_2m_max[i]);
     let lowTemp = Math.round(daily.temperature_2m_min[i]);
 
     htmlContent += `
@@ -164,42 +165,41 @@ function loadDailyWeatherData(weatherData) {
           </p>
         </div>
       </div>
-    `
+    `;
   }
   dailyForecast.innerHTML = htmlContent;
 }
 
-    // <div class="hourly-hour">
-    //    <img
-    //      src="/assets/images/icon-sunny.webp"
-    //      alt=""
-    //      class="hourly-hour-icon"
-    //      width="40"
-    //      height="40"
-    //     />
-    //    <p class="hourly-hour-time">3 PM</p>
-    //    <p class="hourly-hour-temp">
-    //       <span id="hourlyTemp">20</span>&deg;
-    //    </p>
-    // </div>
+// <div class="hourly-hour">
+//    <img
+//      src="/assets/images/icon-sunny.webp"
+//      alt=""
+//      class="hourly-hour-icon"
+//      width="40"
+//      height="40"
+//     />
+//    <p class="hourly-hour-time">3 PM</p>
+//    <p class="hourly-hour-temp">
+//       <span id="hourlyTemp">20</span>&deg;
+//    </p>
+// </div>
 
-function loadHourlyWeatherData(weatherData){
+function loadHourlyWeatherData(weatherData) {
   let hourly = weatherData.hourly;
   console.log(hourly);
-  let htmlContent = '';
+  let htmlContent = "";
   let timezone = weatherData.timezone;
-  if(!timezone) {
+  if (!timezone) {
     console.error("Timezone data missing from weatherData!");
     timezone = "America/New_York";
   }
-  for(let i = 0; i < 8; i++) {
+  for (let i = 0; i < 8; i++) {
     let temp = Math.round(hourly.temperature_2m[i]);
     let weathercodeName = getWeatherCodeName(hourly.weather_code[i]);
     let date = new Date(hourly.time[i]);
     // let hour = new Intl.DateTimeFormat("en-us", {weekday: "short", timeZone: timezone}).format(date);
-    let hour = date.getUTCHours(); 
+    let hour = date.getUTCHours();
 
-    
     htmlContent += `
       <div class="hourly-hour">
          <img
@@ -214,7 +214,7 @@ function loadHourlyWeatherData(weatherData){
            <span id="hourlyTemp">${temp}</span>&deg;
         </p>
      </div>
-    `
+    `;
   }
   hourlyHours.innerHTML = htmlContent;
 }
@@ -255,38 +255,14 @@ function getWeatherCodeName(code) {
 }
 getGeoData();
 
-//Axios Weather
-// const axios = require('axios');
+// ddlUnits.addEventListener("change", getGeoData);
+ddlUnits.addEventListener("change", () => {
+  if (lat && lon) {
+    getWeatherData(lat, lon);
+  } else {
+    getGeoData();
+  }
+});
 
-// let config = {
-//   method: 'get',
-//   maxBodyLength: Infinity,
-//   url: 'https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&daily=weather_code,temperature_2m_max,temperature_2m_min&hourly=temperature_2m,weather_code&current=temperature_2m,weather_code,precipitation,wind_speed_10m,relative_humidity_2m,apparent_temperature',
-//   headers: { }
-// };
-
-// axios.request(config)
-// .then((response) => {
-//   console.log(JSON.stringify(response.data));
-// })
-// .catch((error) => {
-//   console.log(error);
-// });
-
-//Axios lat & lon
-// const axios = require('axios');
-
-// let config = {
-//   method: 'get',
-//   maxBodyLength: Infinity,
-//   url: 'https://nominatim.openstreetmap.org/search?q=baton+rouge&format=json',
-//   headers: { }
-// };
-
-// axios.request(config)
-// .then((response) => {
-//   console.log(JSON.stringify(response.data));
-// })
-// .catch((error) => {
-//   console.log(error);
-// });
+//Axios get geo data
+//Axios get weather data

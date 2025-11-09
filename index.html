@@ -31,9 +31,9 @@
         </a>
         <div class="header-controls">
           <select class="header-dropdown" name="units" id="ddlUnits">
-            <option value="units">Units</option>
+            <option value="units" disabled>Units</option>
             <optgroup label="Switch to Imperial/Metric">
-              <option value="celsius">Celsius (°C)</option>
+              <option value="celsius" selected>Celsius (°C)</option>
               <option value="fahrenheit">Fahrenheit (°F)</option>
             </optgroup>
             <!-- <optgroup label="Wind Speed">
@@ -128,23 +128,21 @@
             <div class="hourly-header">
               <h2 class="section-title hourly-title">Hourly Forecast</h2>
               <select
-                class="hourly-select"
+                class="dropdown hourly-select"
                 name="hourly-select"
-                id="hourlySelect"
+                id="selectDay"
               >
-                <option class="hourly-select-day" value="">Monday</option>
+                <!-- <option class="hourly-select-day" value="">Monday</option>
                 <option class="hourly-select-day" value="">Tuesday</option>
                 <option class="hourly-select-day" value="">Wednesday</option>
                 <option class="hourly-select-day" value="">Thursday</option>
                 <option class="hourly-select-day" value="">Friday</option>
                 <option class="hourly-select-day" value="">Saturday</option>
-                <option class="hourly-select-day" value="">Sunday</option>
+                <option class="hourly-select-day" value="">Sunday</option> -->
               </select>
             </div>
-            
-            <div class="hourly-hours">
-        
-            </div>
+
+            <div class="hourly-hours"></div>
           </div>
         </section>
       </div>
